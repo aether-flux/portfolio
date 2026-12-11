@@ -22,6 +22,9 @@ tags:
 
 # difftrio
 
+[![crates.io](https://img.shields.io/crates/v/difftrio?style=for-the-badge)](https://crates.io/crates/difftrio)
+[![npm](https://img.shields.io/npm/v/difftrio?style=for-the-badge)](https://npmjs.com/package/difftrio)
+
 #### A library to perform three-way merge on JSON objects and reporting conflicts.
 
 # About difftrio
@@ -102,17 +105,25 @@ This step generates the matchlist internally, and uses it to try and merge the t
 
 # Installation
 
-Install the crate into your project:
+## Rust
 
 ```sh
 cargo add difftrio
+```
+
+## Node.js (JS/TS)
+
+```sh
+npm i difftrio
 ```
 
 # Usage
 
 ## Quick Example
 
-```rs
+### Rust
+
+```rust
 use difftrio::Merger;
 use serde_json::json;
 
@@ -141,31 +152,40 @@ fn main() {
 }
 ```
 
+### JavaScript
+
+```js
+import { Difftrio } from "difftrio";
+
+const base = {
+  text: "Hello world",
+  arr: [1, 2, 3],
+};
+const rev1 = {
+  text: "Hello world",
+  arr: [1, 2, 3],
+  newval_1: {
+    more: 24,
+  },
+};
+const rev2 = {
+  text: "Hello world",
+  arr: [1, 2, 3],
+  newval_2: 39,
+};
+
+const report = new Difftrio(base, rev1, rev2).merge();
+
+console.log("Merge report:");
+console.log("  success:", report.status);
+console.log("  merged object:", report.merged);
+console.log("  conflicts:", report.conflicts);
+```
+
 ## Important Methods
 
-### 1. Merger::new()
-
-The entry point, used to create a `Merger` object with the three states to be merged. It returns a Result, which can be `?`ed if the caller function returns `Result<_, Box<dyn std::error::Error>>`.
-
-### 2. merge()
-
-This method can be called on an existing `Merger` object. It creates a matchlist if one doesn't already exist, tries to merge the three states, and returns a merge report showing the status, merged state, and conflicts found.
-
-### 3. merge_with_matchlist()
-
-This is another method to be called on a `Merger` object, but it explicitly requires the user to pass an existing matchlist as an argument.
-
-### 4. generate_matchlist()
-
-This method on `Merger` generates a matchlist and returns it.
-
-### 5. set_matchlist()
-
-This method on `Merger` takes a matchlist as argument and sets it as the `Merger`'s matchlist.
-
-### 6. generate_and_set_matchlist()
-
-This method on `Merger` generates a matchlist and sets it as the `Merger`'s matchlist.
+- For the Rust crate, refer to [`README`](https://github.com/aether-flux/difftrio/blob/HEAD/README.md).
+- For the NPM package, refer to [`JS README`](https://github.com/aether-flux/difftrio/blob/HEAD/bindings/js/README.md).
 
 # Tests and Benchmarks
 
